@@ -150,10 +150,9 @@ All paths below use the base `https://w3id.org/health-ri/metadata-vocabulary`. T
 | Latest documentation | [/spec](https://w3id.org/health-ri/metadata-vocabulary/spec) | [Rendered documentation](https://health-ri.github.io/health-ri-metadata-vocabulary/) on GitHub Pages. Use this PID for the repository's **Website** field. |
 | Repository | [/git](https://w3id.org/health-ri/metadata-vocabulary/git) | [Official GitHub repository](https://github.com/Health-RI/health-ri-metadata-vocabulary). |
 | Validation shapes | [/shacl](https://w3id.org/health-ri/metadata-vocabulary/shacl) | [SHACL Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/validation/health-ri-metadata-shapes.ttl). |
-| Default example | [/example](https://w3id.org/health-ri/metadata-vocabulary/example) | [Health-condition example](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/health-condition-of-interest.ttl). |
 | Health-condition example | [/example/health-condition-of-interest](https://w3id.org/health-ri/metadata-vocabulary/example/health-condition-of-interest) | [Health-condition Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/health-condition-of-interest.ttl). |
 | Anatomical-coverage example | [/example/anatomical-location-covered](https://w3id.org/health-ri/metadata-vocabulary/example/anatomical-location-covered) | [Anatomical-coverage Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/anatomical-location-covered.ttl). |
-| Examples directory | [/examples](https://w3id.org/health-ri/metadata-vocabulary/examples) | [Examples folder in Pedro's fork](https://github.com/pedropaulofb/health-ri-metadata-vocabulary/tree/main/examples/). **This route currently targets the personal fork**, unlike the individual example routes above. |
+| Examples directory | [/examples](https://w3id.org/health-ri/metadata-vocabulary/examples) | [Examples folder in the official repository](https://github.com/Health-RI/health-ri-metadata-vocabulary/tree/main/examples). |
 
 ### Versioned links
 
@@ -176,8 +175,9 @@ These aliases do not identify additional resources. Prefer the main links above.
 | `/specification`, `/doc`, `/docs`, `/documentation` | `/spec` |
 | `/repo` | `/git` |
 | `/latest`, `/current` | Base IRI, retaining content negotiation |
-| `/latest/{suffix}`, `/current/{suffix}` | `/{suffix}`, where the supported suffixes are `ttl`, `shacl`, `example`, `spec`, `specification`, `doc`, `docs`, and `documentation` |
-| `/example/{name}.ttl` | `/example/{name}`; both redirect to `examples/{name}.ttl` in the official repository |
+| `/latest/{suffix}`, `/current/{suffix}` | `/{suffix}`, where the supported suffixes are `ttl`, `shacl`, `example`, `examples`, `spec`, `specification`, `doc`, `docs`, and `documentation` |
+| `/example` | `/examples` |
+| `/example/{name}.ttl`, `/examples/{name}`, `/examples/{name}.ttl` | `/example/{name}`; all redirect to `examples/{name}.ttl` in the official repository |
 | `/vX.Y.Z/specification`, `/vX.Y.Z/doc`, `/vX.Y.Z/docs`, `/vX.Y.Z/documentation` | `/vX.Y.Z/spec` |
 
 All listed routes also accept a trailing slash. Named example routes require a corresponding file in `examples/`; a matching name alone does not create a file. The latest/current aliases apply only to the suffixes listed above, not to every route (for example, there is no defined `/latest/example/{name}` alias).
