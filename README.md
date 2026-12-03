@@ -137,7 +137,7 @@ The build validates the anatomical example through the same trusted-evidence pat
 
 Use the **w3id links** when citing or sharing resources: their destinations can be maintained without changing the identifiers. Repository-relative links in [Access](#access) remain useful when browsing a fork or a local checkout.
 
-The tables describe the rules in [the Health-RI w3id configuration](https://github.com/perma-id/w3id.org/blob/master/ids/health-ri/.htaccess), including [merged PR #6792](https://github.com/perma-id/w3id.org/pull/6792). A configured redirect does not guarantee that its target is already published: official files must be merged into the Health-RI repository and the latest HTML must be deployed to Pages.
+The tables describe the rules in [the Health-RI w3id configuration](https://github.com/perma-id/w3id.org/blob/master/ids/health-ri/.htaccess), including [PR #6792](https://github.com/perma-id/w3id.org/pull/6792) and the [deployed redirect changes in PR #7371](https://github.com/perma-id/w3id.org/pull/7371). A configured redirect does not guarantee that its target is already published: official files must be merged into the Health-RI repository and the HTML documentation must be deployed to Pages.
 
 ### Main links
 
@@ -146,14 +146,14 @@ All paths below use the base `https://w3id.org/health-ri/metadata-vocabulary`. T
 | Resource | PID | Redirect destination |
 | --- | --- | --- |
 | Vocabulary identifier | [Base IRI](https://w3id.org/health-ri/metadata-vocabulary) | Latest Turtle or HTML, selected by the request's `Accept` header (see below). |
-| Latest vocabulary Turtle | [/ttl](https://w3id.org/health-ri/metadata-vocabulary/ttl) | [Latest Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/vocabulary/latest/health-ri-metadata-vocabulary.ttl) in the official repository. |
+| Latest vocabulary Turtle | [/ttl](https://w3id.org/health-ri/metadata-vocabulary/ttl) | [Latest Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/main/vocabulary/latest/health-ri-metadata-vocabulary.ttl) in the official repository. |
 | Latest documentation | [/spec](https://w3id.org/health-ri/metadata-vocabulary/spec) | [Rendered documentation](https://health-ri.github.io/health-ri-metadata-vocabulary/) on GitHub Pages. Use this PID for the repository's **Website** field. |
 | Repository | [/git](https://w3id.org/health-ri/metadata-vocabulary/git) | [Official GitHub repository](https://github.com/Health-RI/health-ri-metadata-vocabulary). |
-| Validation shapes | [/shacl](https://w3id.org/health-ri/metadata-vocabulary/shacl) | [SHACL Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/validation/health-ri-metadata-shapes.ttl). |
-| Default example | [/example](https://w3id.org/health-ri/metadata-vocabulary/example) | [Health-condition example](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/health-condition-of-interest.ttl). |
-| Health-condition example | [/example/health-condition-of-interest](https://w3id.org/health-ri/metadata-vocabulary/example/health-condition-of-interest) | [Health-condition Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/health-condition-of-interest.ttl). |
-| Anatomical-coverage example | [/example/anatomical-location-covered](https://w3id.org/health-ri/metadata-vocabulary/example/anatomical-location-covered) | [Anatomical-coverage Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/anatomical-location-covered.ttl). |
-| Examples directory | [/examples](https://w3id.org/health-ri/metadata-vocabulary/examples) | [Examples folder in Pedro's fork](https://github.com/pedropaulofb/health-ri-metadata-vocabulary/tree/main/examples/). **This route currently targets the personal fork**, unlike the individual example routes above. |
+| Validation shapes | [/shacl](https://w3id.org/health-ri/metadata-vocabulary/shacl) | [SHACL Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/main/validation/health-ri-metadata-shapes.ttl). |
+| Default example | [/example](https://w3id.org/health-ri/metadata-vocabulary/example) | [Health-condition example](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/main/examples/health-condition-of-interest.ttl). |
+| Health-condition example | [/example/health-condition-of-interest](https://w3id.org/health-ri/metadata-vocabulary/example/health-condition-of-interest) | [Health-condition Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/main/examples/health-condition-of-interest.ttl). |
+| Anatomical-coverage example | [/example/anatomical-location-covered](https://w3id.org/health-ri/metadata-vocabulary/example/anatomical-location-covered) | [Anatomical-coverage Turtle file](https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/main/examples/anatomical-location-covered.ttl). |
+| Examples directory | [/examples](https://w3id.org/health-ri/metadata-vocabulary/examples) | [Examples folder in the official repository](https://github.com/Health-RI/health-ri-metadata-vocabulary/tree/main/examples). |
 
 ### Versioned links
 
@@ -161,7 +161,7 @@ Replace `X.Y.Z` with an existing release number, such as `0.6.0`. Versioned Turt
 
 | PID path after the base | Purpose and destination |
 | --- | --- |
-| `/vX.Y.Z` | Identifies a release; negotiates between that release's `/ttl` and `/spec`. Example: [v0.6.0](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0). |
+| `/vX.Y.Z` | Identifies a release and selects that release’s Turtle or archived HTML using the `Accept` header. Example: [v0.6.0](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0). |
 | `/vX.Y.Z/ttl` | Raw official file `vocabulary/versioned/health-ri-metadata-vocabulary-vX.Y.Z.ttl`. Example: [v0.6.0 Turtle](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0/ttl). |
 | `/vX.Y.Z/spec` | Archived HTML for that release. Example: [v0.6.0 PID](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0/spec) and [v0.6.0 on GitHub Pages](https://health-ri.github.io/health-ri-metadata-vocabulary/versioned/health-ri-metadata-vocabulary-v0.6.0.html). |
 
@@ -175,9 +175,9 @@ These aliases do not identify additional resources. Prefer the main links above.
 | --- | --- |
 | `/specification`, `/doc`, `/docs`, `/documentation` | `/spec` |
 | `/repo` | `/git` |
-| `/latest`, `/current` | Base IRI, retaining content negotiation |
-| `/latest/{suffix}`, `/current/{suffix}` | `/{suffix}`, where the supported suffixes are `ttl`, `shacl`, `example`, `spec`, `specification`, `doc`, `docs`, and `documentation` |
-| `/example/{name}.ttl` | `/example/{name}`; both redirect to `examples/{name}.ttl` in the official repository |
+| `/latest`, `/current` | Same `Accept`-based selection as the base IRI, with an HTTP `302` redirect. |
+| `/latest/{suffix}`, `/current/{suffix}` | Same destination as `/{suffix}`. Supported suffixes are `ttl`, `shacl`, `example` (default Turtle file), `examples` (examples directory), `spec`, `specification`, `doc`, `docs`, and `documentation`. |
+| `/example/{name}.ttl`, `/examples/{name}`, `/examples/{name}.ttl` | `/example/{name}`; all redirect to `examples/{name}.ttl` in the official repository |
 | `/vX.Y.Z/specification`, `/vX.Y.Z/doc`, `/vX.Y.Z/docs`, `/vX.Y.Z/documentation` | `/vX.Y.Z/spec` |
 
 All listed routes also accept a trailing slash. Named example routes require a corresponding file in `examples/`; a matching name alone does not create a file. The latest/current aliases apply only to the suffixes listed above, not to every route (for example, there is no defined `/latest/example/{name}` alias).
