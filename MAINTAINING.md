@@ -29,7 +29,7 @@ The publication pipeline accepts numeric `X.Y.Z` releases (including `0.1.0`). S
 4. Run the README validation commands and review both RDF and generated HTML.
 5. Commit the new release and changelog to `main` (or merge a reviewed branch).
 
-Adding a new versioned TTL triggers the publication workflow; reviewed supporting release references must also match before generation and publication can pass; no hard-coded current-version configuration needs changing. The highest version is selected numerically, not by modification date or string order. All historical snapshots remain stored in GitHub; only the latest documentation is deployed to Pages. The workflow commits generated latest/HTML/citation files using `GITHUB_TOKEN`, which does not recursively trigger another push workflow. The same run uploads `vocabulary/latest/` directly as the Pages artifact. No separate `docs/` or `site/` copy is maintained.
+Adding a new versioned TTL triggers the publication workflow; reviewed supporting release references must also match before generation and publication can pass; no hard-coded current-version configuration needs changing. The highest version is selected numerically, not by modification date or string order. The workflow commits generated latest/HTML/citation files using `GITHUB_TOKEN`, which does not recursively trigger another push workflow. The same run stages the contents of `vocabulary/latest/` at the Pages artifact root and copies the existing HTML snapshots into its `versioned/` directory. No separate `docs/` or `site/` copy is maintained.
 
 ## Automation and Pages
 
@@ -42,7 +42,7 @@ To activate publication in the repository that should host the site:
 
 If GitHub displays “Workflows aren't being run on this fork”, enable workflows there first. Canonical RDF metadata and w3id targets always identify Health-RI; workflow credentials and deployment target come from the current repository. No workflow writes to an upstream repository. The workflow requests contents-write only for generated-file updates, and pages-write/id-token-write only for deployment.
 
-The official site will be `https://health-ri.github.io/health-ri-metadata-vocabulary/`, opening the latest PyLODE specification directly. Archived HTML is stored in `vocabulary/versioned/` and may be inspected or downloaded through GitHub, but is not deployed as historical Pages URLs. The w3id redirects are maintained separately; their adoption is not performed by this repository. Until they are installed, use the repository files directly.
+The official site at `https://health-ri.github.io/health-ri-metadata-vocabulary/` opens the latest PyLODE specification. After deployment, each archived snapshot is available at `versioned/health-ri-metadata-vocabulary-vX.Y.Z.html` relative to the site root. The w3id redirects are maintained separately. Verify that the archive URLs serve the expected versions before changing the versioned documentation redirects.
 
 ## Dependencies and review
 

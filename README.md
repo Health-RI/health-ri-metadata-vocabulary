@@ -162,7 +162,7 @@ Replace `X.Y.Z` with an existing release number, such as `0.6.0`. Versioned Turt
 | --- | --- |
 | `/vX.Y.Z` | Identifies a release; negotiates between that release's `/ttl` and `/spec`. Example: [v0.6.0](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0). |
 | `/vX.Y.Z/ttl` | Raw official file `vocabulary/versioned/health-ri-metadata-vocabulary-vX.Y.Z.ttl`. Example: [v0.6.0 Turtle](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0/ttl). |
-| `/vX.Y.Z/spec` | GitHub file view of `vocabulary/versioned/health-ri-metadata-vocabulary-vX.Y.Z.html`. Example: [v0.6.0 archived HTML](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0/spec). **This is not a rendered historical Pages site.** |
+| `/vX.Y.Z/spec` | Archived HTML for that release. Example: [v0.6.0 PID](https://w3id.org/health-ri/metadata-vocabulary/v0.6.0/spec) and [v0.6.0 on GitHub Pages](https://health-ri.github.io/health-ri-metadata-vocabulary/versioned/health-ri-metadata-vocabulary-v0.6.0.html). |
 
 The version pattern accepts numeric `X.Y.Z` values; it does not check that a release exists. Shapes and examples have no versioned PID routes in this configuration. They are maintained supporting artifacts whose `dcterms:references` identifies the vocabulary release they accompany.
 
@@ -227,7 +227,7 @@ cffconvert --validate
 python -m http.server --directory vocabulary/latest 8000
 ```
 
-The build reads `vocabulary/versioned/health-ri-metadata-vocabulary-vX.Y.Z.ttl`, selects the highest numeric `X.Y.Z` version, and copies it to `vocabulary/latest/health-ri-metadata-vocabulary.ttl`. PyLODE creates the matching versioned `.html` snapshot and copies it to `vocabulary/latest/index.html`. Pages publishes the latest directory directly: the site URL opens the current specification, and archived HTML remains in GitHub rather than on Pages. No separate tracked `docs` directory or generated `site` copy is needed. On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell.
+The build reads `vocabulary/versioned/health-ri-metadata-vocabulary-vX.Y.Z.ttl`, selects the highest numeric `X.Y.Z` version, and copies it to `vocabulary/latest/health-ri-metadata-vocabulary.ttl`. PyLODE creates the matching versioned `.html` snapshot and copies it to `vocabulary/latest/index.html`. GitHub Pages serves the current specification at the site root and each archived HTML snapshot under `/versioned/`. No separate tracked `docs` directory or generated `site` copy is needed. On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell.
 
 ### Release consistency
 
